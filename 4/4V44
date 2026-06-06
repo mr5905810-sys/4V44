@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Demo Slot Game</title>
+</head>
+<body>
+  <h1>Demo Slot Machine</h1>
+
+  <button onclick="spin()">Spin</button>
+
+  <h2 id="result">Press Spin</h2>
+
+  <script>
+    function spin() {
+      const symbols = ["🍒", "🍋", "⭐", "🔔"];
+      
+      const a = symbols[Math.floor(Math.random() * symbols.length)];
+      const b = symbols[Math.floor(Math.random() * symbols.length)];
+      const c = symbols[Math.floor(Math.random() * symbols.length)];
+
+      let text = `${a} ${b} ${c}`;
+
+      if (a === b && b === c) {
+        text += " - Jackpot!";
+      }
+
+      document.getElementById("result").innerText = text;
+    }
+  </script>
+</body>
+</html>
